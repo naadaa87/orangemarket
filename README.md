@@ -73,6 +73,12 @@ grep -rl "hmkorangemarket.pages.dev" . | xargs sed -i 's|hmkorangemarket.pages.d
 
 ---
 
+> **회원가입·관리자·KPI 기능은 [ADMIN-GUIDE.md](ADMIN-GUIDE.md)에 따로 정리했습니다.**
+> 이 기능에서 쓰는 D1 데이터베이스(`DB`)를 연결하면 문의도 관리자 화면에 바로 쌓이므로, 아래 KV 설정은 하지 않아도 됩니다.
+> `DB`, `LEADS`, `LEAD_WEBHOOK_URL` 가운데 하나도 연결돼 있지 않으면 문의 양식은 "접수하지 못했습니다"라고 안내합니다.
+>
+> `tools/build-pages.py`는 예전 문구를 담고 있어 실행을 막아 두었습니다. 문구는 `.html` 파일을 직접 고쳐 주세요.
+
 ## 2. 문의 폼 연결하기
 
 문의·오픈알림 폼 4종(오픈알림 / 대량구매 / 입점납품 / 일반문의)은
@@ -94,7 +100,7 @@ grep -rl "hmkorangemarket.pages.dev" . | xargs sed -i 's|hmkorangemarket.pages.d
 3. Production / Preview 양쪽에 모두 추가한 뒤 재배포합니다.
 
 저장 키 형식은 `lead:<폼종류>:<접수시각>:<난수>` 이며,
-개인정보처리방침의 보관기간에 맞춰 오픈알림은 12개월, 문의는 24개월 후 자동 삭제됩니다.
+개인정보처리방침의 보관기간에 맞춰 12개월 후 자동 삭제됩니다.
 
 접수 내역 확인은 KV 네임스페이스 화면에서 직접 보거나, 아래 명령으로 내려받을 수 있습니다.
 

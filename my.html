@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 정보 | 오렌지 창고마켓</title>
+<meta name="description" content="회원 정보와 문의 내역.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#FF6A00">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v=2">
+<link rel="stylesheet" href="/assets/css/account.css?v=1">
+</head>
+<body data-account="my">
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="topbar">
+  <div class="wrap">
+    <p><span class="badge badge--orange"><span class="dot"></span>오픈 준비 중</span> <span class="topbar__long">&nbsp;1호점 오픈일은 확정되는 대로 이 곳과 문자로 안내드립니다.</span></p>
+    <nav class="topbar__links" aria-label="보조 메뉴">
+      <a href="/notify">오픈 알림</a>
+      <a href="/membership">멤버십</a>
+      <a href="/faq">고객센터</a>
+      <a href="/login" data-acct="login" hidden>로그인</a>
+      <a href="/signup" data-acct="signup" hidden>회원가입</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="오렌지 마켓 홈으로">
+<svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<circle cx="32" cy="36" r="24" fill="#FF6A00"/>
+<path d="M32 13c0-5.5 4.5-10 10-10 0 5.5-4.5 10-10 10z" fill="#2E9E4F"/>
+<rect x="30.3" y="9" width="3.4" height="8" rx="1.7" fill="#8A4B12"/>
+<path d="M20 33c2-2 5.2-2 7.2 0M36.8 33c2-2 5.2-2 7.2 0" stroke="#0D1B2A" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+<path d="M21.5 43c4.6 4.4 16.4 4.4 21 0" stroke="#0D1B2A" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+</svg>
+<span class="logo__wm"><b>오렌지 마켓</b><i>ORANGE MARKET</i></span>
+</a>
+    <nav class="gnb" aria-label="주 메뉴">
+<a href="/brand">브랜드</a>
+<a href="/category">상품 카테고리</a>
+<a href="/deals">특가·행사</a>
+<a href="/stores">지점 안내</a>
+<a href="/business">사업자 구매</a>
+<a href="/supply">입점·납품</a>
+<a href="/faq">고객센터</a>
+      <a href="/membership" class="gnb__extra">멤버십</a>
+      <a href="/login" class="gnb__extra" data-acct="login" hidden>로그인</a>
+      <a href="/signup" class="gnb__extra" data-acct="signup" hidden>회원가입</a>
+    </nav>
+    <div class="hd__cta">
+      <a class="btn btn--primary btn--sm btn--nav" href="/notify">오픈 알림 신청</a>
+      <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="phd"><div class="wrap wrap-sm">
+<h1 class="h1">내 정보</h1>
+<p class="lead"><span data-hello>회원 정보를 불러오고 있습니다.</span></p>
+</div></section>
+<section class="sec sec--tight"><div class="wrap wrap-sm">
+<div class="note" data-notready hidden><strong>회원 기능을 준비하고 있습니다.</strong> 오픈 소식은 <a href="/notify">오픈 알림</a>에서 먼저 신청하실 수 있습니다.</div>
+<div data-ready data-my hidden>
+<section class="acct"><h2 class="h3">내 문의</h2><p class="small">로그인한 상태로 남기신 문의가 표시됩니다.</p><ul class="acct__list" data-inq></ul></section>
+<section class="acct"><h2 class="h3">회원 정보</h2><form class="form" data-f="profile" novalidate>
+<fieldset class="fieldset"><legend>회원 구분</legend><div class="chips">
+<label class="chip"><input type="radio" name="type" value="personal" checked><span>개인</span></label>
+<label class="chip"><input type="radio" name="type" value="business"><span>사업자</span></label></div></fieldset>
+<div class="grid g-2" style="gap:18px">
+<div class="field"><label for="m-name">이름 <span class="req" aria-hidden="true">*</span></label>
+<input class="inp" id="m-name" name="name" type="text" required autocomplete="name">
+<p class="err" data-err="name"></p></div>
+<div class="field"><label for="m-phone">휴대폰 번호 <span class="req" aria-hidden="true">*</span></label>
+<input class="inp" id="m-phone" name="phone" type="tel" required autocomplete="tel" placeholder="010-0000-0000" inputmode="tel">
+<p class="err" data-err="phone"></p></div>
+</div>
+<div class="grid g-2" style="gap:18px" data-biz hidden>
+<div class="field"><label for="m-company">상호 <span class="req" aria-hidden="true">*</span></label>
+<input class="inp" id="m-company" name="company" type="text" required autocomplete="organization">
+<p class="err" data-err="company"></p></div>
+<div class="field"><label for="m-biz">사업자등록번호 <span class="req" aria-hidden="true">*</span></label>
+<input class="inp" id="m-biz" name="bizNo" type="text" required placeholder="000-00-00000" inputmode="numeric">
+<p class="hint">담당자가 확인한 뒤 사업자 회원으로 전환됩니다.</p><p class="err" data-err="bizNo"></p></div>
+</div>
+<div class="field"><label for="m-region">관심 지역</label>
+<input class="inp" id="m-region" name="region" type="text" placeholder="예) 경기 남부, 서울 마포구">
+<p class="hint">가까운 지점 소식을 먼저 보내드리는 데 씁니다.</p><p class="err" data-err="region"></p></div>
+<fieldset class="fieldset"><legend>관심 카테고리</legend><div class="chips"><label class="chip"><input type="checkbox" name="categories" value="신선식품"><span>신선식품</span></label><label class="chip"><input type="checkbox" name="categories" value="대용량·벌크"><span>대용량·벌크</span></label><label class="chip"><input type="checkbox" name="categories" value="생활용품"><span>생활용품</span></label><label class="chip"><input type="checkbox" name="categories" value="가전·리빙"><span>가전·리빙</span></label><label class="chip"><input type="checkbox" name="categories" value="오렌지 PB"><span>오렌지 PB</span></label></div></fieldset>
+<label class="check"><input type="checkbox" name="marketing"><span>오픈 소식과 특가 안내를 문자와 이메일로 받겠습니다. <span class="small" data-mk></span></span></label>
+<p class="form__msg form__msg--ng" role="alert" data-msg></p>
+<div><button class="btn btn--primary" type="submit">저장</button></div></form></section>
+<section class="acct"><h2 class="h3">비밀번호 변경</h2><form class="form" data-f="password" novalidate>
+<input type="email" name="email" autocomplete="username" hidden>
+<div class="field"><label for="m-cur">현재 비밀번호 <span class="req" aria-hidden="true">*</span></label>
+<input class="inp" id="m-cur" name="current" type="password" required autocomplete="current-password">
+<p class="err" data-err="current"></p></div>
+<div class="grid g-2" style="gap:18px">
+<div class="field"><label for="m-pw">새 비밀번호 <span class="req" aria-hidden="true">*</span></label>
+<input class="inp" id="m-pw" name="password" type="password" required autocomplete="new-password">
+<p class="hint">8자 이상, 다른 곳에서 쓰지 않는 비밀번호로 정해 주세요.</p><p class="err" data-err="password"></p></div>
+<div class="field"><label for="m-pw2">새 비밀번호 확인 <span class="req" aria-hidden="true">*</span></label>
+<input class="inp" id="m-pw2" name="password2" type="password" required autocomplete="new-password">
+<p class="err" data-err="password2"></p></div>
+</div>
+<p class="form__msg form__msg--ng" role="alert" data-msg></p>
+<div><button class="btn btn--ghost" type="submit">비밀번호 변경</button></div></form></section>
+<section class="acct"><h2 class="h3">로그아웃·탈퇴</h2><div><button class="btn btn--ghost" type="button" data-logout>로그아웃</button></div>
+<details><summary>회원 탈퇴</summary><form class="form" data-f="withdraw" novalidate>
+<p class="small">탈퇴하면 회원 정보가 바로 지워지고 되돌릴 수 없습니다. 이미 남기신 문의는 답변을 위해 개인정보처리방침의 보관 기간 동안 남습니다.</p>
+<div class="field"><label for="m-wd">비밀번호 확인 <span class="req" aria-hidden="true">*</span></label>
+<input class="inp" id="m-wd" name="current" type="password" required autocomplete="current-password">
+<p class="err" data-err="current"></p></div>
+<p class="form__msg form__msg--ng" role="alert" data-msg></p>
+<div><button class="btn btn--ghost" type="submit">탈퇴하기</button></div></form></details></section>
+</div>
+</div></section>
+</main>
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__grid">
+      <div>
+        <div class="ft__logo"><svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+<circle cx="32" cy="36" r="24" fill="#FF6A00"/>
+<path d="M32 13c0-5.5 4.5-10 10-10 0 5.5-4.5 10-10 10z" fill="#2E9E4F"/>
+<rect x="30.3" y="9" width="3.4" height="8" rx="1.7" fill="#8A4B12"/>
+<path d="M20 33c2-2 5.2-2 7.2 0M36.8 33c2-2 5.2-2 7.2 0" stroke="#0D1B2A" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+<path d="M21.5 43c4.6 4.4 16.4 4.4 21 0" stroke="#0D1B2A" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+</svg><span class="logo__wm"><b>오렌지 마켓</b><i>ORANGE MARKET</i></span></div>
+        <p class="ft__desc">제조사에서 바로 사고, 박스 단위로 담고, 창고를 그대로 매장으로 씁니다. 아낀 비용은 가격표에 그대로 반영합니다.</p>
+        <p class="ft__biz">
+          HMK홀딩스그룹 오렌지마켓 사업본부<br>
+          상호·사업자등록번호·주소·대표자·통신판매업 신고번호는 법인 등록 완료 후 게재합니다.<br>
+          고객센터 대표번호와 운영시간은 1호점 오픈에 맞춰 안내드립니다.
+        </p>
+      </div>
+      <div>
+        <h4>브랜드</h4>
+        <nav aria-label="브랜드 메뉴">
+          <a href="/brand">브랜드 소개</a>
+          <a href="/category">상품 카테고리</a>
+          <a href="/deals">특가·행사</a>
+          <a href="/membership">멤버십 안내</a>
+        </nav>
+      </div>
+      <div>
+        <h4>매장</h4>
+        <nav aria-label="매장 메뉴">
+          <a href="/stores">지점 안내</a>
+          <a href="/store-detail">1호점 미리보기</a>
+          <a href="/notify">오픈 알림 신청</a>
+        </nav>
+      </div>
+      <div>
+        <h4>비즈니스·고객지원</h4>
+        <nav aria-label="비즈니스 메뉴">
+          <a href="/business">대량·사업자 구매</a>
+          <a href="/supply">입점·납품 제안</a>
+          <a href="/faq">자주 묻는 질문</a>
+          <a href="/guide">쇼핑 가이드</a>
+        </nav>
+      </div>
+    </div>
+    <div class="ft__bot">
+      <p>&copy; <span data-year>2026</span> HMK Holdings Group. Orange Market. All rights reserved.</p>
+      <nav aria-label="약관 메뉴">
+        <a href="/privacy" class="is-strong">개인정보처리방침</a>
+        <a href="/terms">이용약관</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js?v=2" defer></script>
+<script src="/assets/js/om.js?v=1" defer></script>
+<script src="/assets/js/account.js?v=1" defer></script>
+</body>
+</html>

@@ -15,8 +15,13 @@
  *  [환경 변수]  ALLOWED_ORIGIN     (선택)
  *      기본값은 요청이 들어온 사이트 자신입니다. 다른 도메인에서 호출하려면 지정하세요.
  *
- * 바인딩이 하나도 없으면 검증만 수행하고 성공을 반환합니다(개발·미리보기용).
+ *  [D1 데이터베이스]  변수명 DB   (권장)
+ *      연결하면 관리자 문의함(/admin)에 바로 쌓입니다. DB가 있으면 KV에는 중복 저장하지 않습니다.
+ *
+ * 세 가지 중 하나도 연결돼 있지 않으면 접수하지 않고 503을 반환합니다.
+ * (저장할 곳이 없는데 고객에게 "접수되었습니다"라고 안내하는 일을 막기 위해서입니다)
  */
+import { currentUser, ipKey, leadStatement, limit, openDb, purge, HttpError } from "../_lib/core.js";
 
 const LIMITS = {
   name: 40, company: 80, phone: 20, email: 120, region: 80,
@@ -54,7 +59,7 @@ function clean(value, max) {
 
 export async function onRequestOptions(context) {
   const origin = context.env.ALLOWED_ORIGIN || new URL(context.request.url).origin;
-  return json({ ok: true }, 204, origin);
+  return new Response(null, { status: 204, headers: json({}, 200, origin).headers });
 }
 
 export async function onRequestPost(context) {
@@ -106,12 +111,29 @@ export async function onRequestPost(context) {
 
   const id = `lead:${formType}:${Date.now()}:${crypto.randomUUID().slice(0, 8)}`;
 
-  // 1) KV 저장
-  if (env.LEADS) {
+  if (!env.DB && !env.LEADS && !env.LEAD_WEBHOOK_URL) {
+    console.error("접수 저장소가 연결돼 있지 않습니다 (DB / LEADS / LEAD_WEBHOOK_URL)");
+    return json({ ok: false, error: "접수 저장소가 연결돼 있지 않습니다." }, 503, origin);
+  }
+
+  // 1) 저장: D1 우선, 없으면 KV
+  if (env.DB) {
+    try {
+      const db = await openDb(env);
+      await limit(db, `lead:${await ipKey(request)}`, 20, 60);
+      const member = await currentUser(db, "member", request);
+      await leadStatement(db, id, record, member && member.id).run();
+      context.waitUntil(purge(db).catch((err) => console.error("purge failed", err)));
+    } catch (err) {
+      if (err instanceof HttpError) return json({ ok: false, error: err.message }, err.status, origin);
+      console.error("D1 insert failed", err);
+      return json({ ok: false, error: "저장에 실패했습니다." }, 500, origin);
+    }
+  } else if (env.LEADS) {
     try {
       await env.LEADS.put(id, JSON.stringify(record), {
-        // 오픈알림 12개월, 문의 24개월 후 자동 삭제 (개인정보처리방침 보관기간 기준)
-        expirationTtl: formType === "notify" ? 60 * 60 * 24 * 365 : 60 * 60 * 24 * 730,
+        // 12개월 후 자동 삭제 (개인정보처리방침의 문의 정보 보유기간 1년 기준)
+        expirationTtl: 60 * 60 * 24 * 365,
         metadata: { formType, receivedAt: record.receivedAt },
       });
     } catch (err) {
@@ -120,16 +142,18 @@ export async function onRequestPost(context) {
     }
   }
 
-  // 2) 웹훅 전달 (실패해도 접수는 유효)
+  // 2) 웹훅 전달 (다른 저장소가 있으면 실패해도 접수는 유효)
   if (env.LEAD_WEBHOOK_URL) {
     try {
-      await fetch(env.LEAD_WEBHOOK_URL, {
+      const sent = await fetch(env.LEAD_WEBHOOK_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, ...record }),
       });
+      if (!sent.ok) throw new Error("webhook HTTP " + sent.status);
     } catch (err) {
       console.error("webhook failed", err);
+      if (!env.DB && !env.LEADS) return json({ ok: false, error: "전달에 실패했습니다." }, 502, origin);
     }
   }
 

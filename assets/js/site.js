@@ -276,9 +276,66 @@
     $$("[data-year]").forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
   }
 
+  /* ---------- 방문 집계 : 페이지와 들어온 사이트 이름만 보냅니다 ---------- */
+  function track() {
+    if (navigator.webdriver || !/^https?:$/.test(location.protocol)) return;
+    var first = false, host = "";
+    try { first = !sessionStorage.getItem("om_v"); sessionStorage.setItem("om_v", "1"); } catch (e) { /* 저장 불가 */ }
+    try {
+      if (first) { host = document.referrer ? new URL(document.referrer).hostname : ""; if (host === location.hostname) host = ""; sessionStorage.setItem("om_r", host); }
+      else host = sessionStorage.getItem("om_r") || "";
+    } catch (e) { /* 저장 불가 */ }
+    var path = location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/").replace(/(.)\/$/, "$1") || "/";
+    fetch("/api/track", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+      body: JSON.stringify({ path: path, source: host, first: first }) }).catch(function () {});
+  }
+
+  /* ---------- 관리자가 바꾼 내용 표시 + 회원 메뉴 ---------- */
+  function siteContent() {
+    fetch("/api/site").then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) {
+      if (!d.ready) return;                       // 저장소 연결 전에는 회원 메뉴를 보이지 않습니다
+      var member = /(?:^|;\s*)om_in=1/.test(document.cookie);
+      $$("[data-acct]").forEach(function (a) {
+        if (a.getAttribute("data-acct") === "login") { if (member) { a.textContent = "내 정보"; a.href = "/my"; } a.hidden = false; }
+        else a.hidden = member;
+      });
+      if (d.topbar) {
+        var p = $(".topbar p");
+        if (p) {
+          p.textContent = "";
+          if (d.topbar.badge) { var b = document.createElement("span"); b.className = "badge badge--orange"; b.innerHTML = '<span class="dot"></span>'; b.appendChild(document.createTextNode(d.topbar.badge)); p.appendChild(b); }
+          if (d.topbar.text) { var t = document.createElement("span"); if (d.topbar.badge) t.className = "topbar__long"; t.textContent = "\u00a0 " + d.topbar.text; p.appendChild(t); }
+        }
+      }
+      var steps = $$("#progress .prep__it");
+      if (d.progress && steps.length === d.progress.length) steps.forEach(function (li, i) {
+        var s = d.progress[i].state;
+        li.classList.toggle("prep__it--done", s === "done"); li.classList.toggle("prep__it--now", s === "now");
+        $(".prep__dot", li).innerHTML = s === "done" ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>'
+          : s === "now" ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>' : "";
+        var g = $(".s .badge", li); g.className = "badge" + (s === "done" ? " badge--go" : s === "now" ? " badge--wait" : ""); g.innerHTML = '<span class="dot"></span>';
+        g.appendChild(document.createTextNode(d.progress[i].label || { done: "완료", now: "진행 중", next: "예정" }[s]));
+      });
+      $$("[data-posts]").forEach(function (box) {
+        var items = d.posts.filter(function (x) { return x.type === box.getAttribute("data-posts"); });
+        if (!items.length) return;
+        var list = box.hasAttribute("data-posts-list") ? box : $("[data-posts-list]", box);
+        items.forEach(function (x) {
+          var c = document.createElement("article"); c.className = "card";
+          var h = document.createElement("h3"); h.className = "h4"; h.textContent = x.title;
+          var w = document.createElement("p"); w.className = "xsmall"; w.textContent = x.starts_on && x.ends_on ? x.starts_on + " ~ " + x.ends_on : (x.starts_on || new Date(x.created_at).toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }));
+          var b = document.createElement("p"); b.className = "small mt-8"; b.style.whiteSpace = "pre-line"; b.textContent = x.body;
+          c.appendChild(h); c.appendChild(w); c.appendChild(b); list.appendChild(c);
+        });
+        box.hidden = false;
+        var e = $("[data-posts-empty]"); if (e && box.getAttribute("data-posts") === "notice") e.hidden = true;
+      });
+    }).catch(function () {});
+  }
+
   /* ---------- 실행 ---------- */
   function init() {
-    header(); reveal(); accordion(); filters(); forms(); year();
+    header(); reveal(); accordion(); filters(); forms(); year(); track(); siteContent();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

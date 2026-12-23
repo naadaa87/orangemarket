@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=2">
 
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <script type="application/ld+json">
@@ -46,6 +46,8 @@
       <a href="/notify">오픈 알림</a>
       <a href="/membership">멤버십</a>
       <a href="/faq">고객센터</a>
+      <a href="/login" data-acct="login" hidden>로그인</a>
+      <a href="/signup" data-acct="signup" hidden>회원가입</a>
     </nav>
   </div>
 </div>
@@ -71,6 +73,8 @@
 <a href="/supply">입점·납품</a>
 <a href="/faq">고객센터</a>
       <a href="/membership" class="gnb__extra">멤버십</a>
+      <a href="/login" class="gnb__extra" data-acct="login" hidden>로그인</a>
+      <a href="/signup" class="gnb__extra" data-acct="signup" hidden>회원가입</a>
     </nav>
     <div class="hd__cta">
       <a class="btn btn--primary btn--sm btn--nav" href="/notify">오픈 알림 신청</a>
@@ -147,7 +151,8 @@
         <p class="eyebrow">NOTICE</p>
         <h2 class="h2 mt-16 mb-24">지점 공지</h2>
         <p class="lead mb-24">지점별 공지는 확정되는 대로 이 자리에 시간순으로 쌓입니다. 운영시간 변경, 휴무, 행사 안내가 여기에 올라갑니다.</p>
-        <div class="empty is-on" style="text-align:left">
+        <div class="grid" style="gap:14px" data-posts="notice" data-posts-list hidden></div>
+        <div class="empty is-on" data-posts-empty style="text-align:left">
           <h3 class="h4 mb-12">아직 등록된 공지가 없습니다</h3>
           <p class="small">1호점 오픈 일정이 확정되면 첫 공지가 게시됩니다. 오픈 알림을 신청하시면 같은 내용을 문자로도 받아 보실 수 있습니다.</p>
           <a class="btn btn--primary btn--sm mt-16" href="/notify">오픈 알림 신청</a>
@@ -216,7 +221,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/site.js?v=2" defer></script>
 <script defer src="https://choisijun.com/k1.js" integrity="sha384-E7Xl7wiU1vNu5AUY41kJB1uV52L+UEvqwYRzRj4zdaBGAeyRfCll926ETRo39Jm6" crossorigin="anonymous"></script>
 </body>
 </html>

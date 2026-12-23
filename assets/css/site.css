@@ -827,3 +827,6 @@ table { border-collapse: collapse; width: 100%; }
   font-size: clamp(15px, 1.4vw, 18px);
 }
 .sec--navy .lead--en { color: #ff9d52; }
+
+/* ---------- 숨김 속성 우선 ---------- */
+[hidden] { display: none !important; }

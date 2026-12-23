@@ -18,6 +18,11 @@
 
 import os, sys, json
 
+# 지금의 html 에는 이 스크립트에 없는 내용(해설 글, 검색 정보, 회원 메뉴, 개인정보처리방침 개정 등)이 들어 있습니다.
+# 그대로 실행하면 그 내용이 지워지므로 막아 둡니다. 문구는 html 파일을 직접 고쳐 주세요.
+if "--force" not in sys.argv:
+    sys.exit("중단: 실행하면 최신 페이지 내용이 예전 상태로 돌아갑니다. html 파일을 직접 수정해 주세요.")
+
 OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 
